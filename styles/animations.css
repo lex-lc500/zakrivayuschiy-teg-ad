@@ -1,0 +1,29 @@
+/* Анимация лайка: группы SVG и искры. */
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+@keyframes sparks-flash {
+  0% { opacity: 0; }
+  55% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.like-icon.is-liked .heart {
+  transform-origin: center;
+  animation: heart-pop 0.3s ease-in 0.1s 1;
+}
+
+.like-icon.is-liked .sparks {
+  animation: sparks-flash 0.3s ease-in 0.3s 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .like-icon.is-liked .heart,
+  .like-icon.is-liked .sparks { animation: none; }
+  .button,
+  .button::before,
+  .card__icon-button { transition-duration: 0.01ms; }
+}
